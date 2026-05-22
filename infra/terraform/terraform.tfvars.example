@@ -1,0 +1,5 @@
+project     = "your-gcp-project-id"
+region      = "us-central1"
+bucket_name = "your-globally-unique-bucket-name"
+dataset_id  = "pipeline_dataset"
+table_id    = "events"
