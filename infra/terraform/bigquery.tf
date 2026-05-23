@@ -17,10 +17,11 @@ resource "google_bigquery_table" "table" {
   deletion_protection = false
 
   external_data_configuration {
-    autodetect    = false
+    autodetect    = true
     source_format = "CSV"
     source_uris = [
-      "gs://${google_storage_bucket.bucket.name}/data/*.csv"
+      "gs://${google_storage_bucket.bucket.name}/*.csv",
+      "gs://${google_storage_bucket.bucket.name}/data/*.csv",
     ]
 
     csv_options {
@@ -28,12 +29,6 @@ resource "google_bigquery_table" "table" {
       quote             = "\""
     }
   }
-
-  schema = jsonencode([
-    { name = "id", type = "INTEGER", mode = "NULLABLE" },
-    { name = "timestamp", type = "TIMESTAMP", mode = "NULLABLE" },
-    { name = "value", type = "FLOAT", mode = "NULLABLE" },
-  ])
 
   depends_on = [
     google_project_service.bigquery,
